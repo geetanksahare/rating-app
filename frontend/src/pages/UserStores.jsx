@@ -3,6 +3,7 @@ import api, { errMsg } from '../api';
 import useList from '../useList';
 import DataTable from '../components/DataTable';
 import FilterBar from '../components/FilterBar';
+import Stars from '../components/Stars';
 
 function RateCell({ store, onDone }) {
   const [value, setValue] = useState(store.myRating || 5);
@@ -36,8 +37,8 @@ export default function UserStores() {
   const columns = [
     { key: 'name', label: 'Store Name', sortable: true },
     { key: 'address', label: 'Address', sortable: true },
-    { key: 'overallRating', label: 'Overall Rating', sortable: true, render: (r) => r.overallRating ?? 'No ratings' },
-    { key: 'myRating', label: 'My Rating', render: (r) => r.myRating ?? 'Not rated' },
+    { key: 'overallRating', label: 'Overall Rating', sortable: true, render: (r) => <Stars value={r.overallRating} empty="No ratings yet" /> },
+    { key: 'myRating', label: 'My Rating', render: (r) => <Stars value={r.myRating} empty="Not rated" /> },
     { key: 'rate', label: 'Rate', render: (r) => <RateCell store={r} onDone={refresh} /> },
   ];
 
